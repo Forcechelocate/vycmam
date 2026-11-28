@@ -1,0 +1,26 @@
+{
+    "type": "module",
+    "scripts": {
+        "test": "node tests/index.js",
+        "test:arch": "node tests/Arch.test.js",
+        "test:watch": "node --watch tests/index.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "typecheck": "tsc -p jsconfig.json --noEmit",
+        "check": "npm run format:check && npm run typecheck && npm run lint",
+        "opencode:critique": "node scripts/opencode-run.mjs critique",
+        "opencode:review": "node scripts/opencode-run.mjs review",
+        "prepare": "node -e \"try { require('child_process').execSync('git config core.hooksPath .githooks', { stdio: 'ignore' }) } catch (e) {}\""
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.38.0",
+        "@types/google-apps-script": "^2.0.18",
+        "@types/node": "^25.3.0",
+        "eslint": "^9.38.0",
+        "globals": "^17.14.0",
+        "prettier": "^3.10.1",
+        "typescript": "^7.0.2"
+    }
+}
